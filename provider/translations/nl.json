@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "\"cloud\" — de openbare Yaha Cloud-skill (eenvoudig in te stellen).\n\"cloud_plus\" — een privé-skill via een cloud-relay (bedoeld voor opstellingen met meerdere platformen). \"direct\" — Yandex benadert je MA-server rechtstreeks (hiervoor heb je een openbare HTTPS-URL nodig).",
+      "label": "Verbindingstype",
+      "options": {
+        "cloud": "Cloud (publieke Yaha Cloud skill)",
+        "cloud_plus": "Cloud Plus (privé skill)",
+        "direct": "Directe verbinding (geen doorverwijzing, vereist een openbare URL)"
+      }
+    },
+    "exposed_players": {
+      "description": "Selecteer welke MA-spelers je beschikbaar wilt stellen in Yandex Smart Home. Laat dit veld leeg om alle spelers beschikbaar te maken.",
+      "label": "Zichtbare Spelers"
+    },
+    "exposed_playlists": {
+      "description": "Kies maximaal 10 afspeellijsten uit je MA-bibliotheek — deze vullen de slots in de `input_source`-modus aan na de native bronnen van elke speler. Alice activeert slots uitsluitend op basis van de rangorde (\"switch source to five\"); onthoud de volgorde die je hebt gekozen. Als de lijst leeg is, sla het formulier dan op en open het opnieuw zodra je muziekbronnen klaar zijn met het laden van hun bibliotheek.",
+      "label": "Zichtbare afspeellijsten (max. 10)"
+    },
+    "external_base_url": {
+      "description": "Openbare HTTPS-URL van deze MA-instantie (bijv. https://ma.example.com), die wordt gebruikt voor Yandex-callbacks en webhooks. Stel dit in als je MA via Home Assistant Ingress bereikt en de algemene basis-URL van MA niet wilt aanpassen. Laat dit veld leeg om de basis-URL van MA te gebruiken.",
+      "label": "Externe basis-URL (HTTPS, optioneel overschrijven)"
+    },
+    "instance_name": {
+      "description": "De naam van deze MA-instantie zoals deze in Yandex Smart Home zal verschijnen. Alice zal deze naam gebruiken voor spraakopdrachten, bijvoorbeeld \"Алиса, включи музыку на [имя]\".",
+      "label": "Naam van de instantie"
+    },
+    "label_otp_confirm": {
+      "label": "Voer deze eenmalige code in de Yandex-app in: {0}"
+    },
+    "skill_id": {
+      "description": "De UUID van je persoonlijke Smart Home-skill. Deze wordt automatisch ingesteld wanneer het automatisch aanmaken is gelukt; je kunt deze handmatig plakken als je de skill zelf hebt aangemaakt.",
+      "label": "Skill ID"
+    },
+    "skill_method": {
+      "description": "Stel de privé-skill ‘Yandex Dialogs’ automatisch in, of plak de ID van een skill die je zelf hebt aangemaakt.",
+      "label": "Methode voor het instellen van skill",
+      "options": {
+        "auto": "Maak de skill voor mij aan (aanbevolen)",
+        "manual": "Ik heb al een skill — laat me de ID plakken"
+      }
+    },
+    "skill_token": {
+      "description": "Plak hier de OAuth-token dat je via de bovenstaande URL hebt ontvangen.",
+      "label": "Skill OAuth Token"
+    },
+    "ym_instance": {
+      "description": "Gebruik het Yandex-account van een geconfigureerde Yandex Music-provider voor het automatisch aanmaken van een skill (single sign-in, geen pop-upvenster van Device Flow) of maak gebruik van de eigen aanmeldingsprocedure van deze provider. Bij het gebruik van dit account wordt er door deze provider niets opgeslagen of vernieuwd.",
+      "label": "Yandex-accountbron"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "In de directe modus moet Music Assistant via HTTPS bereikbaar zijn. Stel een externe HTTPS-URL in en probeer het opnieuw.",
+    "no_borrowed_token": "Het gekoppelde Yandex Music-account heeft geen sessietoken. Verifieer de Yandex Music-provider (met de optie ‘Sessie onthouden’ ingeschakeld) en probeer het opnieuw.",
+    "skill_token_required": "Voer het OAuth-token van de skill in om door te gaan."
+  },
+  "manifest": {
+    "description": "Maak Music Assistant-spelers beschikbaar voor Yandex Alice via de Yandex Smart Home API."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Aanmelding geweigerd in de Yandex-app."
+    },
+    "cloud_confirm": {
+      "description": "Voer de eenmalige code in die in de Yandex-app wordt weergegeven en ga verder zodra je account is gekoppeld.",
+      "title": "Bevestig in de Yandex-app"
+    },
+    "cloud_otp": {
+      "progress_text": "Voer deze eenmalige code in de Yandex-app in om je account te koppelen."
+    },
+    "creating_skill": {
+      "progress_text": "De Yandex Dialogs-skill aanmaken..."
+    },
+    "device_login": {
+      "description": "Open de verificatie-URL en voer de weergegeven code in om in te loggen met Yandex.",
+      "progress_text": "Wachten tot je de code invoert en dit bevestigt in de Yandex-app...",
+      "title": "Meld je aan bij Yandex"
+    },
+    "fetching_otp": {
+      "progress_text": "De eenmalige koppelingscode wordt opgehaald..."
+    },
+    "registering": {
+      "progress_text": "Een cloudrelay voor deze instantie registreren..."
+    },
+    "skill_id": {
+      "description": "Plak de ID van de Yandex Dialogs-skill die je hebt aangemaakt.",
+      "title": "Voer je skill-ID in"
+    },
+    "skill_method": {
+      "description": "Maak de Yandex Dialogs-skill automatisch aan, of gebruik de ID van een skill die je al hebt aangemaakt.",
+      "title": "Hoe moet deze skill worden ingesteld?"
+    },
+    "skill_token": {
+      "description": "Plak het OAuth-token voor je Yandex Dialogs-skill. Gebruik de link naast het veld om het op te halen.",
+      "title": "Voer het OAuth-token van de skill in"
+    },
+    "user": {
+      "description": "Kies een verbindingswijze en het Yandex-account dat je wilt gebruiken. ‘Cloud’ is de eenvoudigste optie; bij ‘Cloud Plus’ en ‘Direct’ wordt een eigen skill ingesteld.",
+      "title": "Kies hoe je verbinding wilt maken"
+    }
+  }
+}

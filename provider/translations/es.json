@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "\"cloud\" — Skill público de Yaha Cloud (configuración sencilla).\n\"cloud_plus\" — Skill privado mediante un relay en la nube (para configuraciones multiplataforma).\n\"direct\" — Yandex se conecta directamente a tu servidor de Music Assistant (requiere una URL HTTPS pública).",
+      "label": "Tipo de conexión",
+      "options": {
+        "cloud": "Nube (skill pública de Yaha Cloud)",
+        "cloud_plus": "Cloud Plus (skill privada)",
+        "direct": "Directo (sin retransmisión, requiere una URL pública)"
+      }
+    },
+    "exposed_players": {
+      "description": "Selecciona los reproductores de MA que quieres exponer a Yandex Smart Home. Déjalo vacío para exponer todos los reproductores.",
+      "label": "Reproductores expuestos"
+    },
+    "exposed_playlists": {
+      "description": "Selecciona hasta 10 listas de reproducción de tu biblioteca de MA; ocuparán los espacios del modo de fuente de entrada después de las orígenes nativos de cada reproductor. Alice activa los espacios únicamente por orden («cambia la fuente a cinco»); recuerda el orden en el que las has seleccionado. Si la lista está vacía, guarda el formulario y vuelve a abrirlo cuando tus proveedores de música hayan terminado de cargar su biblioteca.",
+      "label": "Listas de reproducción expuestas (máx. 10)"
+    },
+    "external_base_url": {
+      "description": "URL HTTPS pública de esta instancia de MA (por ejemplo, https://ma.example.com), utilizada para las devoluciones de llamada y los webhooks de Yandex. Configúrala si accedes a MA mediante Home Assistant Ingress y no quieres cambiar la URL base global de MA. Déjala vacía para utilizar la URL base de MA.",
+      "label": "URL base externa (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Nombre para mostrar de esta instancia de MA en Yandex Smart Home. Alice utilizará este nombre en comandos de voz como «Алиса, поставь паузу на [имя]».",
+      "label": "Nombre de la instancia"
+    },
+    "label_otp_confirm": {
+      "label": "Introduce este código de un solo uso en la aplicación de Yandex: {0}"
+    },
+    "skill_id": {
+      "description": "UUID de la URL de la consola de desarrolladores (https://dialogs.yandex.ru/developer/skills/<this>) de un skill que hayas creado tú mismo.",
+      "label": "ID de la Skill"
+    },
+    "skill_method": {
+      "description": "Configura automáticamente el Skill privado de Yandex Dialogs o pega el ID de un Skill que hayas creado tú mismo.",
+      "label": "Método de configuración del Skill",
+      "options": {
+        "auto": "Crea el Skill por mí (recomendado)",
+        "manual": "Ya tengo un Skill; déjame pegar su ID."
+      }
+    },
+    "skill_token": {
+      "description": "Haz clic en el icono de enlace situado junto a este campo para abrir la página OAuth de Yandex; autoriza el acceso a «Yandex.Dialogs» y, a continuación, copia el valor de access_token del fragmento de la URL resultante (después de #access_token=) y pégalo aquí. El token se utiliza para enviar devoluciones de estado a Yandex cuando cambia el estado de los reproductores de MA.",
+      "label": "Token OAuth de Skill"
+    },
+    "ym_instance": {
+      "description": "Usa la cuenta de Yandex de un proveedor de Yandex Music ya configurado para crear la skill automáticamente (inicio de sesión único, sin iniciar sesión de nuevo) o inicia sesión con tu propia cuenta en este proveedor. Si reutilizas la cuenta, este proveedor no almacena ni renueva sus credenciales.",
+      "label": "Origen de la cuenta de Yandex"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "El modo directo requiere que Music Assistant sea accesible mediante HTTPS. Configura una URL HTTPS externa e inténtalo de nuevo.",
+    "no_borrowed_token": "La cuenta de Yandex Music vinculada no tiene ningún token de sesión. Autentica el proveedor de Yandex Music (con «Recordar sesión» activado) y vuelve a intentarlo.",
+    "skill_token_required": "Introduce el token OAuth de Skill para continuar."
+  },
+  "manifest": {
+    "description": "Expone los reproductores de Music Assistant a Yandex Alice mediante la API de Yandex Smart Home."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "El inicio de sesión ha sido rechazado en la aplicación Yandex."
+    },
+    "cloud_confirm": {
+      "description": "Introduce el código de un solo uso que aparece en Music Assistant en la aplicación Yandex y continúa cuando tu cuenta esté vinculada.",
+      "title": "Confirma en la aplicación Yandex."
+    },
+    "cloud_otp": {
+      "progress_text": "Introduce este código de un solo uso en la aplicación Yandex para vincular tu cuenta."
+    },
+    "creating_skill": {
+      "progress_text": "Creando el Skill de Yandex Dialogs..."
+    },
+    "device_login": {
+      "description": "Abre la URL de verificación e introduce el código que se muestra para iniciar sesión con Yandex.",
+      "progress_text": "Esperando a que introduzcas el código y confirmes en la aplicación Yandex...",
+      "title": "Iniciar sesión en Yandex"
+    },
+    "fetching_otp": {
+      "progress_text": "Obteniendo el código de emparejamiento de un solo uso..."
+    },
+    "registering": {
+      "progress_text": "Registrando un servidor intermediario en la nube para esta instancia..."
+    },
+    "skill_id": {
+      "description": "Pega el ID del Skill de Yandex Dialogs que has creado.",
+      "title": "Introduce el ID de tu Skill."
+    },
+    "skill_method": {
+      "description": "Crea automáticamente el Skill de Yandex Dialogs o utiliza el ID de un Skill que ya hayas creado.",
+      "title": "¿Cómo quieres configurar el Skill?"
+    },
+    "skill_token": {
+      "description": "Pega el token OAuth de tu Skill de Yandex Dialogs. Utiliza el enlace situado junto al campo para obtenerlo.",
+      "title": "Introduce el token OAuth del skill"
+    },
+    "user": {
+      "description": "Selecciona un modo de conexión y la cuenta de Yandex que quieres utilizar. Cloud es la opción más sencilla; Cloud Plus y Direct configuran un skill privado.",
+      "title": "Elige cómo conectarte"
+    }
+  }
+}

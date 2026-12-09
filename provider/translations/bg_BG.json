@@ -1,0 +1,10 @@
+{
+  "config_entries": {
+    "exposed_playlists": {
+      "label": "Изложени плейлисти (макс. 10)"
+    },
+    "label_otp_confirm": {
+      "label": "Въведете този еднократен код в приложението Yandex: {0}"
+    }
+  }
+}

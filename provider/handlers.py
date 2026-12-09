@@ -70,20 +70,19 @@ async def handle_devices_query(
     for device_id in device_ids:
         try:
             player = mass.players.get_player(device_id)
-        except Exception as err:
-            _LOGGER.debug("Player lookup failed for %s: %s", device_id, err)
+        except TypeError:  # a list or dict id can not be looked up
             player = None
 
         if player is None:
             states.append(make_error_device_state(device_id))
             continue
 
-        player_state = player.state if hasattr(player, "state") else player
-        if not is_player_exposable(player_state, exposed_ids=exposed_ids):  # type: ignore[arg-type]
+        player_state = player.state
+        if not is_player_exposable(player_state, exposed_ids=exposed_ids):
             states.append(make_error_device_state(device_id))
             continue
 
-        states.append(get_device_state(player_state, playlist_uris=playlist_uris))  # type: ignore[arg-type]
+        states.append(get_device_state(player_state, playlist_uris=playlist_uris))
 
     return DeviceStatesPayload(devices=states)
 
@@ -101,8 +100,7 @@ async def handle_devices_action(
     for device_action in payload.devices:
         try:
             player = mass.players.get_player(device_action.id)
-        except Exception as err:
-            _LOGGER.debug("Player lookup failed for %s: %s", device_action.id, err)
+        except TypeError:  # a list or dict id can not be looked up
             player = None
 
         if player is None:
@@ -116,8 +114,8 @@ async def handle_devices_action(
             )
             continue
 
-        player_state = player.state if hasattr(player, "state") else player
-        if not is_player_exposable(player_state, exposed_ids=exposed_ids):  # type: ignore[arg-type]
+        player_state = player.state
+        if not is_player_exposable(player_state, exposed_ids=exposed_ids):
             results.append(
                 DeviceActionResult(
                     id=device_action.id,

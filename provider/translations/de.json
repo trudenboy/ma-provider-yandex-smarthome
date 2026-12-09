@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "„Cloud“ – öffentlicher Yahoo Cloud Skill (einfache Einrichtung). „Cloud Plus“ – privater Skill über Cloud Relay (für plattformübergreifende Setups). „Direkt“ – Yandex ruft deinen MA-Server direkt auf (erfordert eine öffentliche HTTPS-URL).",
+      "label": "Verbindungstyp",
+      "options": {
+        "cloud": "Cloud (öffentliche Yaha Cloud-Fähigkeit)",
+        "cloud_plus": "Cloud Plus (privater Skill)",
+        "direct": "Direkt (kein Relay, erfordert eine öffentliche URL)"
+      }
+    },
+    "exposed_players": {
+      "description": "Wähle aus, welches MA-Wiedergabegerät für Yandex Smart Home freigegeben werden sollen. Lass das Feld leer, um alle Wiedergabegeräte freizugeben.",
+      "label": "Verfügbare Wiedergabegeräte"
+    },
+    "exposed_playlists": {
+      "description": "Wähle bis zu 10 Wiedergabelisten aus deiner MA-Bibliothek aus – diese füllen die Slots im input_source-Modus nach den nativen Quellen der einzelnen Wiedergabegeräte. Alice löst Slots ausschließlich anhand ihrer Ordnungszahl aus („Quelle auf fünf umschalten“); merke dir die von dir gewählte Reihenfolge. Wenn die Liste leer ist, speichere das Formular und öffne es erneut, sobald deine Musikanbieter das Laden deiner Bibliothek abgeschlossen haben.",
+      "label": "Angezeigte Wiedergabelisten (max. 10)"
+    },
+    "external_base_url": {
+      "description": "Öffentliche HTTPS-URL dieser MA-Instanz (z. B. https://ma.example.com), die für Yandex-Callbacks und Webhooks verwendet wird. Lege diese ein, wenn du über Home Assistant Ingress auf MA zugreifen und die globale Basis-URL von MA nicht ändern möchtest. Lass das Feld leer, um die Basis-URL von MA zu verwenden.",
+      "label": "Externe Basis-URL (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Anzeigename für diese MA-Instanz in Yandex Smart Home. Alice verwendet diesen Namen für Sprachbefehle wie „Алиса, поставь паузу на [имя]“.",
+      "label": "Instanzname"
+    },
+    "label_otp_confirm": {
+      "label": "Gib diesen Einmalcode in der Yandex-App ein: {0}"
+    },
+    "skill_id": {
+      "description": "Die UUID aus der URL der Entwicklerkonsole (https://dialogs.yandex.ru/developer/skills/<this>) eines von dir selbst erstellten Skills.",
+      "label": "Skill-ID"
+    },
+    "skill_method": {
+      "description": "Rufe den privaten Yandex Dialogs-Skill automatisch auf oder füge die ID eines von dir selbst erstellten Skills ein.",
+      "label": "Methode zur Festlegung der Fähigkeiten",
+      "options": {
+        "auto": "Erstelle den Skill für mich (empfohlen)",
+        "manual": "Ich habe bereits einen Skill – ich füge seine ID ein."
+      }
+    },
+    "skill_token": {
+      "description": "Klicke auf das Link-Symbol neben diesem Feld, um die Yandex-OAuth-Seite zu öffnen; genehmige den Zugriff für „Yandex.Dialogs“ und kopiere anschließend den Wert access_token aus dem entsprechenden URL-Fragment (nach #access_token=) und füge ihn hier ein. Der Token wird verwendet, um Status-Callbacks an Yandex zurückzusenden, wenn MA-Wiedergabegeräte ihren Status ändern.",
+      "label": "Skill OAuth-Token"
+    },
+    "ym_instance": {
+      "description": "Nutze das Yandex-Konto eines konfigurierten Yandex Music-Anbieters für die automatische Erstellung des Skills (Single Sign-On, keine zusätzliche Anmeldung) oder verwende die eigene Anmeldung dieses Anbieters. Bei der Nutzung werden von diesem Anbieter keine Daten gespeichert oder abgerufen.",
+      "label": "Yandex-Kontoquelle"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "Im Direktmodus muss Music Assistant über HTTPS erreichbar sein. Gib eine externe HTTPS-URL ein und versuche es erneut.",
+    "no_borrowed_token": "Das verknüpfte Yandex Music-Konto verfügt über kein Sitzungstoken. Authentifiziere den Yandex Music-Anbieter (mit aktiviertem Sitzung merken) und versuche es erneut.",
+    "skill_token_required": "Gib den OAuth-Token des Skills ein, um fortzufahren."
+  },
+  "manifest": {
+    "description": "Das Music Assistant-Wiedergabegerät über die Yandex Smart Home API mit Yandex Alice verbinden."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Die Anmeldung in der Yandex-App wurde abgelehnt."
+    },
+    "cloud_confirm": {
+      "description": "Gib den von Music Assistant angezeigten Einmalcode in der Yandex-App ein und fahre fort, sobald dein Konto verknüpft ist.",
+      "title": "In der Yandex-App bestätigen"
+    },
+    "cloud_otp": {
+      "progress_text": "Gib diesen einmaligen Code in der Yandex-App ein, um dein Konto zu verknüpfen."
+    },
+    "creating_skill": {
+      "progress_text": "Erstellen des Yandex Dialogs-Skills..."
+    },
+    "device_login": {
+      "description": "Öffne die Bestätigungs-URL und gib den angezeigten Code ein, um dich bei Yandex anzumelden.",
+      "progress_text": "Es wird darauf gewartet, dass du den Code eingibst und in der Yandex-App bestätigst...",
+      "title": "Bei Yandex anmelden"
+    },
+    "fetching_otp": {
+      "progress_text": "Der einmalige Verknüpfungscode wird abgerufen..."
+    },
+    "registering": {
+      "progress_text": "Ein Cloud-Relay für diese Instanz wird registriert..."
+    },
+    "skill_id": {
+      "description": "Füge die ID des von dir erstellten Yandex Dialogs-Skills ein.",
+      "title": "Gib deine Skill-ID ein"
+    },
+    "skill_method": {
+      "description": "Erstelle den Yandex Dialogs-Skill automatisch oder gib die ID eines bereits von dir erstellten Skills ein.",
+      "title": "Wie sollte der Skill konfiguriert sein?"
+    },
+    "skill_token": {
+      "description": "Füge das OAuth-Token für deinen Yandex Dialogs-Skill ein. Über den Link neben dem Feld kannst du es abrufen.",
+      "title": "Gib das OAuth-Token des Skills ein"
+    },
+    "user": {
+      "description": "Wähle einen Verbindungsmodus und das zu verwendende Yandex-Konto aus. Cloud ist die einfachste Option; bei Cloud Plus und Direct wird ein privater Skill eingerichtet.",
+      "title": "Wähle die Verbindungsart aus"
+    }
+  }
+}

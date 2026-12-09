@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "\"cloud\" — nyilvános Yaha Cloud készség (egyszerű beállítás). \"cloud_plus\" — privát készség felhőátjárón keresztül (többplatformos beállításhoz). \"direct\" — a Yandex közvetlenül éri el az MA-kiszolgálót (nyilvános HTTPS URL szükséges).",
+      "label": "Kapcsolat típusa",
+      "options": {
+        "cloud": "Felhő (nyilvános Yaha Cloud készség)",
+        "cloud_plus": "Cloud Plus (privát készség)",
+        "direct": "Közvetlen (átjáró nélkül, nyilvános URL szükséges)"
+      }
+    },
+    "exposed_players": {
+      "description": "Válassza ki, mely MA lejátszókat tegye elérhetővé a Yandex Okosotthon számára. Ha üresen hagyja, az összes lejátszó elérhető lesz.",
+      "label": "Közzétett lejátszók"
+    },
+    "exposed_playlists": {
+      "description": "Válasszon ki legfeljebb 10 lejátszási listát az MA-könyvtárából – ezek töltik fel az input_source mód helyeit az egyes lejátszók natív forrásai után. Alice a helyeket csak sorszám alapján indítja (\"váltsd a forrást ötösre\"), ezért jegyezze meg a kiválasztás sorrendjét. Ha a lista üres, mentse az űrlapot, majd nyissa meg újra, miután a zenei szolgáltatók befejezték a könyvtáruk betöltését.",
+      "label": "Megosztott lejátszási listák (legfeljebb 10)"
+    },
+    "external_base_url": {
+      "description": "Ennek az MA-példánynak a nyilvános HTTPS URL-je (pl. https://ma.example.com), amelyet a Yandex visszahívásaihoz és a WebHookokhoz használ a rendszer. Akkor állítsa be, ha az MA-t a Home Assistant Ingressen keresztül éri el, és nem szeretné módosítani az MA globális alap URL-jét. Hagyja üresen, ha az MA alap URL-jét szeretné használni.",
+      "label": "Külső alap URL (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Az MA-példány megjelenített neve a Yandex Okosotthonban. Alice ezt a nevet használja a hangparancsokhoz, például: \"Алиса, поставь паузу на [имя]\".",
+      "label": "Példánynév"
+    },
+    "label_otp_confirm": {
+      "label": "Adja meg ezt az egyszer használatos kódot a Yandex alkalmazásban: {0}"
+    },
+    "skill_id": {
+      "description": "A saját maga által létrehozott készség UUID azonosítója a fejlesztői konzol URL-jéből (https://dialogs.yandex.ru/developer/skills/<ez>).",
+      "label": "Készség azonosítója"
+    },
+    "skill_method": {
+      "description": "A privát Yandex Dialogs skill automatikus létrehozása, vagy egy saját maga által létrehozott skill azonosítójának beillesztése.",
+      "label": "Skill beállítási módja",
+      "options": {
+        "auto": "Skill létrehozása helyettem (ajánlott)",
+        "manual": "Már van skillem – az azonosítóját beillesztem"
+      }
+    },
+    "skill_token": {
+      "description": "Kattintson a mező melletti hivatkozás ikonra a Yandex OAuth-oldal megnyitásához, hagyja jóvá a hozzáférést a 'Yandex.Dialogs' számára, majd másolja ki az access_token értékét a kapott URL-töredékből (az #access_token= után), és illessze be ide. A token arra szolgál, hogy az MA-lejátszók állapotváltozásakor állapot-visszahívásokat küldjön a Yandexnek.",
+      "label": "Készség OAuth-tokenje"
+    },
+    "ym_instance": {
+      "description": "Kölcsönözze egy beállított Yandex Music szolgáltató Yandex-fiókját a skill automatikus létrehozásához (egyetlen bejelentkezés, külön bejelentkezés nélkül), vagy használja e szolgáltató saját bejelentkezését. Kölcsönzés esetén ez a szolgáltató semmit sem tárol és nem cserél.",
+      "label": "Yandex-fiók forrása"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "A közvetlen módhoz a Music Assistantnak HTTPS-en keresztül is elérhetőnek kell lennie. Adjon meg egy külső HTTPS URL-t, majd próbálja újra.",
+    "no_borrowed_token": "A társított Yandex Music-fióknak nincs munkamenet-tokenje. Hitelesítse a Yandex Music szolgáltatót (a Munkamenet megjegyzése opció engedélyezésével), majd próbálja újra.",
+    "skill_token_required": "A folytatáshoz adja meg a skill OAuth-tokenjét."
+  },
+  "manifest": {
+    "description": "Music Assistant lejátszókat tesz elérhetővé a Yandex Alice számára a Yandex Smart Home API-n keresztül."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "A bejelentkezést elutasították a Yandex alkalmazásban."
+    },
+    "cloud_confirm": {
+      "description": "Adja meg a Yandex alkalmazásban a Music Assistant által megjelenített egyszer használatos kódot, majd folytassa, miután a fiók társítása megtörtént.",
+      "title": "Megerősítés a Yandex alkalmazásban"
+    },
+    "cloud_otp": {
+      "progress_text": "A fiók társításához adja meg ezt az egyszer használatos kódot a Yandex alkalmazásban."
+    },
+    "creating_skill": {
+      "progress_text": "A Yandex Dialogs skill létrehozása..."
+    },
+    "device_login": {
+      "description": "Nyissa meg az ellenőrző URL-t, és adja meg a megjelenő kódot a Yandexszel való bejelentkezéshez.",
+      "progress_text": "Várakozás a kód megadására és a megerősítésre a Yandex alkalmazásban...",
+      "title": "Bejelentkezés a Yandexbe"
+    },
+    "fetching_otp": {
+      "progress_text": "Az egyszer használatos társítókód lekérése..."
+    },
+    "registering": {
+      "progress_text": "Felhőalapú közvetítő regisztrálása ehhez a példányhoz..."
+    },
+    "skill_id": {
+      "description": "Illessze be az Ön által létrehozott Yandex Dialogs skill azonosítóját.",
+      "title": "Adja meg a skill azonosítóját"
+    },
+    "skill_method": {
+      "description": "Hozza létre automatikusan a Yandex Dialogs skillt, vagy használja egy már korábban létrehozott skill azonosítóját.",
+      "title": "Hogyan legyen beállítva a skill?"
+    },
+    "skill_token": {
+      "description": "Illessze be a Yandex Dialogs skill OAuth-tokenjét. A beszerzéséhez használja a mező melletti hivatkozást.",
+      "title": "Adja meg a skill OAuth-tokenjét"
+    },
+    "user": {
+      "description": "Válassza ki a kapcsolódási módot és a használni kívánt Yandex-fiókot. A Felhő a legegyszerűbb; a Cloud Plus és a Közvetlen egy privát skillt állít be.",
+      "title": "Válassza ki a kapcsolódás módját"
+    }
+  }
+}

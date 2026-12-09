@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "\"cloud\" — 公共 Yaha Cloud 技能（簡單設定）。\"cloud_plus\" — 透過雲端中繼的私有技能（適用於多平台設定）。\"direct\" — Yandex 直接呼叫您的 MA 伺服器（需要公開的 HTTPS 網址）。",
+      "label": "連線類型",
+      "options": {
+        "cloud": "雲端（公共 Yaha Cloud 技能）",
+        "cloud_plus": "Cloud Plus（私人技能）",
+        "direct": "直接連線（無中繼，需要公開網址）"
+      }
+    },
+    "exposed_players": {
+      "description": "選擇與 Yandex Smart Home 關聯的 MA 播放器。保留空白則關聯所有播放器。",
+      "label": "關聯播放器"
+    },
+    "exposed_playlists": {
+      "description": "從您的 MA 媒體庫中最多選取 10 個播放列表 — 它們會填入每個播放器原生來源之後的 input_source 模式插槽。Alice 僅能以序號觸發插槽（例如 \"切換來源至第五個\"）；請記住您選取的順序。若列表為空，請儲存表單後重新開啟，待音樂提供商完成載入媒體庫後即可顯示。",
+      "label": "公開播放列表（最多 10 個）"
+    },
+    "external_base_url": {
+      "description": "此 MA 實例的公開 HTTPS 網址（例如 https://ma.example.com），用於 Yandex 回呼與 Webhook。若您透過 Home Assistant Ingress 存取 MA 且不想變更 MA 的全域基礎網址，請設定此項。留空則使用 MA 的基礎網址。",
+      "label": "外部基礎網址 (HTTPS，可選擇覆寫)"
+    },
+    "instance_name": {
+      "description": "此 MA 實例在 Yandex 智慧家庭中的顯示名稱。Alice 將使用此名稱執行語音指令，例如“ \"Алиса, поставь паузу на [имя]\"。",
+      "label": "實例名稱"
+    },
+    "label_otp_confirm": {
+      "label": "在 Yandex 應用程式中輸入此一次性驗證碼：{0}"
+    },
+    "skill_id": {
+      "description": "來自行建立技能的開發者控制台網址（https://dialogs.yandex.ru/developer/skills/<this>）中的 UUID。",
+      "label": "技能 ID"
+    },
+    "skill_method": {
+      "description": "自動佈建私人 Yandex Dialogs 技能，或貼上您自行建立的技能 ID。",
+      "label": "技能設定方法",
+      "options": {
+        "auto": "為我建立技能（建議）",
+        "manual": "我已經擁有技能 — 讓我貼上 ID"
+      }
+    },
+    "skill_token": {
+      "description": "點擊此欄位旁的連結圖示以開啟 Yandex OAuth 頁面；核准 'Yandex.Dialogs' 的存取權限，然後從結果網址片段中複製 access_token 值（位於 #access_token= 之後）並貼上至此。此權杖用於在 MA 播放器變更狀態時，將狀態回呼推送回 Yandex。",
+      "label": "技能 OAuth 權杖"
+    },
+    "ym_instance": {
+      "description": "借用已設定的 Yandex Music 提供來源 Yandex 帳號，以自動建立技能（單一登入，無需額外登入），或使用此提供來源自己的登入方式。借用時，此提供來源不會儲存或輪換任何資訊。",
+      "label": "Yandex 帳戶來源"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "直接模式需要 Music Assistant 可透過 HTTPS 連線存取。請設定外部 HTTPS 網址後再試一次。",
+    "no_borrowed_token": "已連結的 Yandex Music 帳戶沒有工作階段權杖。請驗證 Yandex Music 提供來源源（並啟用記住工作階段），然後重試。",
+    "skill_token_required": "輸入技能的 OAuth 權杖以繼續。"
+  },
+  "manifest": {
+    "description": "透過 Yandex 智慧家庭 API 將 Music Assistant 播放器關聯至 Yandex Alice。"
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "在 Yandex 應用程式中的登入已被拒絕。"
+    },
+    "cloud_confirm": {
+      "description": "在 Yandex 應用程式中輸入 Music Assistant 顯示的一次性驗證碼，完成帳號連結後繼續。",
+      "title": "在 Yandex 應用程式中確認"
+    },
+    "cloud_otp": {
+      "progress_text": "在 Yandex 應用程式中輸入此一次性驗證碼以連結帳號。"
+    },
+    "creating_skill": {
+      "progress_text": "正在建立 Yandex Dialogs 技能…"
+    },
+    "device_login": {
+      "description": "開啟驗證網址並輸入顯示的代碼，以使用 Yandex 登入。",
+      "progress_text": "等待您在 Yandex 應用程式中輸入代碼並確認…",
+      "title": "登入 Yandex"
+    },
+    "fetching_otp": {
+      "progress_text": "正在擷取一次性連結代碼…"
+    },
+    "registering": {
+      "progress_text": "正在為此實例註冊雲端中繼..."
+    },
+    "skill_id": {
+      "description": "貼上建立的 Yandex Dialogs 技能 ID。",
+      "title": "輸入您的技能 ID"
+    },
+    "skill_method": {
+      "description": "自動建立 Yandex Dialogs 技能，或使用已建立之技能 ID。",
+      "title": "技能應該如何設定？"
+    },
+    "skill_token": {
+      "description": "貼上您的 Yandex Dialogs 技能的 OAuth 權杖。請使用欄位旁的連結來取得權杖。",
+      "title": "輸入技能 OAuth 權杖"
+    },
+    "user": {
+      "description": "選擇連線模式和要使用的 Yandex 帳號。雲端是最簡單的方式；雲端進階版和直連模式可設定私人技能。",
+      "title": "選擇連線方式"
+    }
+  }
+}
