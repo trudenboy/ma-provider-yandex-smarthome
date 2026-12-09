@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "'cloud' — javna Yaha Cloud integracija (jednostavno podešavanje). 'cloud_plus' — privatna integracija preko Cloud relay-a (za konfiguracije sa više platformi). 'direct' — Yandex direktno poziva Vaš MA server (zahteva javnu HTTPS veb adresu).",
+      "label": "Tip veze",
+      "options": {
+        "cloud": "Cloud (javna Yaha Cloud integracija)",
+        "cloud_plus": "Cloud Plus (privatna integracija)",
+        "direct": "Direktno (bez releja, zahteva javnu URL adresu)"
+      }
+    },
+    "exposed_players": {
+      "description": "Izaberite koje MA plejere želite da izložite Yandex Smart Home platformi. Ostavite prazno da biste izložili sve plejere.",
+      "label": "Vidljivi plejeri"
+    },
+    "exposed_playlists": {
+      "description": "Izaberite do 10 plejlisti iz svoje MA biblioteke — one popunjavaju slotove za režim izvora ulaza (input_source) nakon izvornih izvora svakog plejera. Alisa pokreće slotove isključivo rednim brojem („promeni izvor na pet“); zapamtite redosled koji ste izabrali. Ako je lista prazna, sačuvajte obrazac i otvorite ga ponovo kada vaši muzički servisi završe učitavanje svoje biblioteke.",
+      "label": "Izložene plejliste (maks. 10)"
+    },
+    "external_base_url": {
+      "description": "Javni HTTPS URL ove MA instance (npr.https://ma.example.com), koji se koristi za Yandex povratne pozive (callbacks) i veb-hukove. Podesite ovo ako MA instanci pristupate putem Home Assistant Ingress-a, a ne želite da menjate globalni osnovni URL za MA. Ostavite prazno da biste koristili osnovni URL za MA.",
+      "label": "Spoljni osnovni URL (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Naziv za prikaz ove MA instance u Yandex pametnoj kući (Yandex Smart Home). Alisa će koristiti ovaj naziv za glasovne komande poput „Алиса, поставь паузу на [имя]“.",
+      "label": "Naziv instance"
+    },
+    "label_otp_confirm": {
+      "label": "Unesite ovaj jednokratni kod u Yandex aplikaciju: {0}"
+    },
+    "skill_id": {
+      "description": "UUID iz URL-a konzole za programere (https://dialogs.yandex.ru/developer/skills/<this>) za „skill“ koji ste sami kreirali.",
+      "label": "ID integracije"
+    },
+    "skill_method": {
+      "description": "Automatski obezbedite privatni Yandex Dialogs „skill“ ili nalepite ID „skill-a“ koji ste sami kreirali.",
+      "label": "Metod podešavanja „skill-a“",
+      "options": {
+        "auto": "Kreiraj „skill“ za mene (preporučeno)",
+        "manual": "Već imam „skill“ – dozvoli mi da nalepim njegov ID"
+      }
+    },
+    "skill_token": {
+      "description": "Kliknite na ikonu veze pored ovog polja da biste otvorili Yandex OAuth stranicu; odobrite pristup za „Yandex.Dialogs“, zatim kopirajte vrednost access_token iz dobijenog URL fragmenta (posle #access_token=) i nalepite je ovde. Token se koristi za slanje povratnih poziva o stanju nazad ka Yandex-u kada MA plejeri promene stanje.",
+      "label": "OAuth token za veštinu"
+    },
+    "ym_instance": {
+      "description": "Preuzmite Yandex nalog sa konfigurisanog Yandex Music provajdera za automatsko kreiranje veštine (jedinstvena prijava, bez dodatnog logovanja) ili koristite sopstvenu prijavu ovog provajdera. Prilikom preuzimanja, ovaj provajder ništa ne skladišti niti rotira.",
+      "label": "Izvor Yandex naloga"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "Direktni režim zahteva da Music Assistant bude dostupan preko HTTPS-a. Podesite spoljni HTTPS URL i pokušajte ponovo.",
+    "no_borrowed_token": "Povezani Yandex Music nalog nema token sesije. Autentifikujte Yandex Music provajdera (sa uključenom opcijom „Zapamti sesiju”) i pokušajte ponovo.",
+    "skill_token_required": "Unesite OAuth token veštine da biste nastavili."
+  },
+  "manifest": {
+    "description": "Prikažite Music Assistant plejere glasovnom asistentu Yandex Alisa preko Yandex Smart Home API interfejsa."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Prijavljivanje je odbijeno u Yandex aplikaciji."
+    },
+    "cloud_confirm": {
+      "description": "Unesite jednokratni kod koji prikazuje Music Assistant u Yandex aplikaciju, a zatim nastavite kada se vaši nalozi povežu.",
+      "title": "Potvrda u Yandex aplikaciji"
+    },
+    "cloud_otp": {
+      "progress_text": "Unesite ovaj jednokratni kod u Yandex aplikaciju da biste povezali vaš nalog."
+    },
+    "creating_skill": {
+      "progress_text": "Kreiranje Yandex Dialogs veštine..."
+    },
+    "device_login": {
+      "description": "Otvorite URL za verifikaciju i unesite prikazani kod da biste se prijavili na Yandex.",
+      "progress_text": "Čeka se da unesete kod i potvrdite u Yandex aplikaciji...",
+      "title": "Prijava na Yandex"
+    },
+    "fetching_otp": {
+      "progress_text": "Preuzimanje jednokratnog koda za povezivanje..."
+    },
+    "registering": {
+      "progress_text": "Registracija releja u oblaku za ovu instancu..."
+    },
+    "skill_id": {
+      "description": "Nalepite ID veštine za Yandex Dialogs koju ste kreirali.",
+      "title": "Unos ID-ja integracije (veštine)"
+    },
+    "skill_method": {
+      "description": "Automatski kreirajte veštinu za Yandex Dialogs ili upotrebite ID veštine koju ste već kreirali.",
+      "title": "Izbor načina podešavanja integracije (veštine)"
+    },
+    "skill_token": {
+      "description": "Nalepite OAuth token za vašu veštinu u okviru usluge Yandex Dialogs. Koristite vezu pored polja da biste ga preuzeli.",
+      "title": "Unos OAuth tokena za integraciju (veštinu)"
+    },
+    "user": {
+      "description": "Izaberite režim povezivanja i Yandex nalog koji želite da koristite. Režim „Oblak“ (Cloud) je najjednostavniji; „Oblak Plus“ i „Direktno“ podešavaju privatnu veštinu.",
+      "title": "Izbor načina povezivanja"
+    }
+  }
+}

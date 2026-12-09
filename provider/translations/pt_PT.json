@@ -1,0 +1,16 @@
+{
+  "config_entries": {
+    "instance_name": {
+      "description": "Nome desta instância do MA, tal como aparecerá no Yandex Smart Home. A Alice utilizará este nome para os comandos de voz, por exemplo: \"Алиса, включи музыку на [имя]\".",
+      "label": "Nome da instância"
+    },
+    "skill_id": {
+      "description": "UUID da sua skill privada para Casa Inteligente. É definido automaticamente quando a criação automática é bem-sucedida; pode colá-lo manualmente se tiver criado a skill manualmente.",
+      "label": "ID da Skill"
+    },
+    "skill_token": {
+      "description": "Cole o token OAuth obtido a partir do URL acima.",
+      "label": "Token OAuth do Skill"
+    }
+  }
+}

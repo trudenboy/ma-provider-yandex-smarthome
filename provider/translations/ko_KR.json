@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "\"cloud\" — 공개 Yaha Cloud 스킬(간단한 설정). \"cloud_plus\" — 클라우드 릴레이를 거치는 비공개 스킬(멀티 플랫폼 구성용). \"direct\" — Yandex가 MA 서버를 직접 호출(공개 HTTPS URL 필요).",
+      "label": "연결 유형",
+      "options": {
+        "cloud": "Cloud(공개 Yaha Cloud 스킬)",
+        "cloud_plus": "Cloud Plus(비공개 스킬)",
+        "direct": "Direct(릴레이 없음, 공개 URL 필요)"
+      }
+    },
+    "exposed_players": {
+      "description": "Yandex Smart Home에 노출할 MA 플레이어를 선택하세요. 모든 플레이어를 노출하려면 비워 두세요.",
+      "label": "노출할 플레이어"
+    },
+    "exposed_playlists": {
+      "description": "MA 라이브러리에서 재생목록을 최대 10개까지 고르세요. 선택한 재생목록은 각 플레이어의 기본 소스 다음에 오는 input_source 모드 슬롯을 채웁니다. Alice는 슬롯을 순서 번호로만 실행하므로(\"소스를 5번으로 바꿔 줘\") 고른 순서를 기억해 두세요. 목록이 비어 있으면 양식을 저장하고, 음악 공급자가 라이브러리를 모두 불러온 뒤 다시 여세요.",
+      "label": "노출할 재생목록(최대 10개)"
+    },
+    "external_base_url": {
+      "description": "이 MA 인스턴스의 공개 HTTPS URL(예: https://ma.example.com)이며, Yandex 콜백과 웹훅에 사용됩니다. Home Assistant Ingress로 MA에 접속하면서 MA의 전역 Base URL을 바꾸고 싶지 않다면 설정하세요. MA의 Base URL을 사용하려면 비워 두세요.",
+      "label": "외부 Base URL(HTTPS)"
+    },
+    "instance_name": {
+      "description": "Yandex Smart Home에 표시될 이 MA 인스턴스의 이름입니다. Alice는 \"Алиса, поставь паузу на [имя]\" 같은 음성 명령에 이 이름을 사용합니다.",
+      "label": "인스턴스 이름"
+    },
+    "label_otp_confirm": {
+      "label": "Yandex 앱에 다음 일회용 코드를 입력하세요: {0}"
+    },
+    "skill_id": {
+      "description": "직접 만든 스킬의 개발자 콘솔 URL(https://dialogs.yandex.ru/developer/skills/<this>)에 있는 UUID입니다.",
+      "label": "스킬 ID"
+    },
+    "skill_method": {
+      "description": "비공개 Yandex Dialogs 스킬을 자동으로 만들거나, 직접 만든 스킬의 ID를 붙여 넣으세요.",
+      "label": "스킬 설정 방법",
+      "options": {
+        "auto": "스킬 자동 생성(권장)",
+        "manual": "이미 스킬이 있음 — ID 붙여 넣기"
+      }
+    },
+    "skill_token": {
+      "description": "이 필드 옆의 링크 아이콘을 클릭해 Yandex OAuth 페이지를 열고 'Yandex.Dialogs'의 접근을 승인한 뒤, 이동한 URL 프래그먼트(#access_token= 뒤)의 access_token 값을 복사해 여기에 붙여 넣으세요. 이 토큰은 MA 플레이어의 상태가 바뀔 때 Yandex로 상태 콜백을 보내는 데 사용됩니다.",
+      "label": "스킬 OAuth 토큰"
+    },
+    "ym_instance": {
+      "description": "스킬을 자동 생성할 때 구성된 Yandex Music 공급자의 Yandex 계정을 빌려 쓰거나(한 번만 로그인, 추가 로그인 불필요) 이 공급자에서 따로 로그인합니다. 계정을 빌려 쓰면 이 공급자는 아무것도 저장하거나 갱신하지 않습니다.",
+      "label": "Yandex 계정 출처"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "Direct 모드를 사용하려면 HTTPS로 Music Assistant에 접속할 수 있어야 합니다. 외부 HTTPS URL을 설정하고 다시 시도하세요.",
+    "no_borrowed_token": "연결된 Yandex Music 계정에 세션 토큰이 없습니다. 세션 기억을 켠 상태로 Yandex Music 공급자를 인증한 뒤 다시 시도하세요.",
+    "skill_token_required": "계속하려면 스킬의 OAuth 토큰을 입력하세요."
+  },
+  "manifest": {
+    "description": "Yandex Smart Home API로 Music Assistant 플레이어를 Yandex Alice에 노출합니다."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Yandex 앱에서 로그인이 거부되었습니다."
+    },
+    "cloud_confirm": {
+      "description": "Music Assistant에 표시된 일회용 코드를 Yandex 앱에 입력하고, 계정이 연결되면 계속하세요.",
+      "title": "Yandex 앱에서 확인"
+    },
+    "cloud_otp": {
+      "progress_text": "계정을 연결하려면 Yandex 앱에 이 일회용 코드를 입력하세요."
+    },
+    "creating_skill": {
+      "progress_text": "Yandex Dialogs 스킬을 만드는 중…"
+    },
+    "device_login": {
+      "description": "인증 URL을 열고 표시된 코드를 입력해 Yandex에 로그인하세요.",
+      "progress_text": "Yandex 앱에서 코드를 입력하고 확인하기를 기다리는 중…",
+      "title": "Yandex 로그인"
+    },
+    "fetching_otp": {
+      "progress_text": "일회용 연결 코드를 가져오는 중…"
+    },
+    "registering": {
+      "progress_text": "이 인스턴스의 클라우드 릴레이를 등록하는 중…"
+    },
+    "skill_id": {
+      "description": "직접 만든 Yandex Dialogs 스킬의 ID를 붙여 넣으세요.",
+      "title": "스킬 ID 입력"
+    },
+    "skill_method": {
+      "description": "Yandex Dialogs 스킬을 자동으로 만들거나, 이미 만든 스킬의 ID를 사용하세요.",
+      "title": "스킬을 어떻게 설정하시겠습니까?"
+    },
+    "skill_token": {
+      "description": "Yandex Dialogs 스킬의 OAuth 토큰을 붙여 넣으세요. 토큰은 필드 옆의 링크에서 받을 수 있습니다.",
+      "title": "스킬 OAuth 토큰 입력"
+    },
+    "user": {
+      "description": "연결 모드와 사용할 Yandex 계정을 선택하세요. Cloud가 가장 간단하며, Cloud Plus와 Direct는 비공개 스킬을 설정합니다.",
+      "title": "연결 방식 선택"
+    }
+  }
+}

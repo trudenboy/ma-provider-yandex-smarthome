@@ -1,0 +1,15 @@
+{
+  "config_entries": {
+    "skill_id": {
+      "description": "您的私有智能家居技能的 UUID。自动创建成功后会自动设置；如果您是手动创建的技能，则可以手动粘贴。",
+      "label": "技能ID"
+    },
+    "skill_token": {
+      "description": "请粘贴从上述网址获取的 OAuth 令牌。",
+      "label": "技能 OAuth 令牌"
+    }
+  },
+  "manifest": {
+    "description": "通过 Yandex Smart Home API 将 Music Assistant 播放器接入 Yandex Alice。"
+  }
+}

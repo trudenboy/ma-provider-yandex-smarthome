@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "„cloud“ – verejný skill Yaha Cloud (jednoduché nastavenie). „cloud_plus“ – súkromný skill cez cloudový relay (pre zostavy s viacerými platformami). „direct“ – Yandex volá váš server MA priamo (vyžaduje verejnú adresu URL s HTTPS).",
+      "label": "Typ pripojenia",
+      "options": {
+        "cloud": "Cloud (verejný skill Yaha Cloud)",
+        "cloud_plus": "Cloud Plus (súkromný skill)",
+        "direct": "Priame (bez relay, vyžaduje verejnú adresu URL)"
+      }
+    },
+    "exposed_players": {
+      "description": "Vyberte, ktoré prehrávače MA sa majú sprístupniť pre Yandex Smart Home. Ak chcete sprístupniť všetky prehrávače, ponechajte prázdne.",
+      "label": "Sprístupnené prehrávače"
+    },
+    "exposed_playlists": {
+      "description": "Vyberte až 10 zoznamov skladieb zo svojej knižnice MA – zaplnia pozície režimu input_source za natívnymi zdrojmi každého prehrávača. Alisa spúšťa pozície iba podľa poradového čísla („prepni zdroj na päť“); zapamätajte si poradie, v akom ste ich vybrali. Ak je zoznam prázdny, uložte formulár a znova ho otvorte, keď vaši poskytovatelia hudby dokončia načítavanie knižnice.",
+      "label": "Sprístupnené zoznamy skladieb (max. 10)"
+    },
+    "external_base_url": {
+      "description": "Verejná adresa URL s HTTPS tejto inštancie MA (napr. https://ma.example.com), ktorá sa používa na spätné volania a webhooky Yandexu. Nastavte ju, ak k MA pristupujete cez Home Assistant Ingress a nechcete meniť globálnu základnú adresu URL MA. Ak chcete použiť základnú adresu URL MA, ponechajte prázdne.",
+      "label": "Externá základná adresa URL (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Zobrazovaný názov tejto inštancie MA v Yandex Smart Home. Alisa tento názov použije pri hlasových príkazoch ako „Алиса, поставь паузу на [имя]“.",
+      "label": "Názov inštancie"
+    },
+    "label_otp_confirm": {
+      "label": "Zadajte tento jednorazový kód v aplikácii Yandex: {0}"
+    },
+    "skill_id": {
+      "description": "UUID z adresy URL vývojárskej konzoly (https://dialogs.yandex.ru/developer/skills/<this>) skillu, ktorý ste sami vytvorili.",
+      "label": "ID skillu"
+    },
+    "skill_method": {
+      "description": "Vytvoriť súkromný skill Yandex Dialogs automaticky alebo vložiť ID skillu, ktorý ste si vytvorili sami.",
+      "label": "Spôsob nastavenia skillu",
+      "options": {
+        "auto": "Vytvoriť skill za mňa (odporúčané)",
+        "manual": "Skill už mám – chcem vložiť jeho ID"
+      }
+    },
+    "skill_token": {
+      "description": "Kliknutím na ikonu odkazu vedľa tohto poľa otvorte stránku Yandex OAuth; schváľte prístup pre 'Yandex.Dialogs', potom skopírujte hodnotu access_token z fragmentu výslednej adresy URL (za #access_token=) a vložte ju sem. Token sa používa na odosielanie spätných volaní o stave do Yandexu, keď prehrávače MA zmenia stav.",
+      "label": "Token OAuth skillu"
+    },
+    "ym_instance": {
+      "description": "Použiť účet Yandex nastaveného poskytovateľa Yandex Music na automatické vytvorenie skillu (jedno prihlásenie, bez vyskakovacieho okna Device Flow) alebo vlastné prihlásenie tohto poskytovateľa. Pri použití cudzieho účtu tento poskytovateľ nič neukladá ani neobnovuje.",
+      "label": "Zdroj účtu Yandex"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "Priamy režim vyžaduje, aby bol Music Assistant dostupný cez HTTPS. Nastavte externú adresu URL s HTTPS a skúste to znova.",
+    "no_borrowed_token": "Prepojený účet Yandex Music nemá token relácie. Overte poskytovateľa Yandex Music (so zapnutou možnosťou Zapamätať reláciu) a skúste to znova.",
+    "skill_token_required": "Ak chcete pokračovať, zadajte token OAuth skillu."
+  },
+  "manifest": {
+    "description": "Sprístupnite prehrávače Music Assistant pre Yandex Alisu cez Yandex Smart Home API."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Prihlásenie bolo v aplikácii Yandex zamietnuté."
+    },
+    "cloud_confirm": {
+      "description": "Zadajte jednorazový kód zobrazený v aplikácii Yandex a po prepojení účtu pokračujte.",
+      "title": "Potvrďte v aplikácii Yandex"
+    },
+    "cloud_otp": {
+      "progress_text": "Zadajte tento jednorazový kód v aplikácii Yandex, aby sa váš účet prepojil."
+    },
+    "creating_skill": {
+      "progress_text": "Vytvára sa skill Yandex Dialogs..."
+    },
+    "device_login": {
+      "description": "Otvorte overovaciu adresu URL a zadajte zobrazený kód, aby ste sa prihlásili cez Yandex.",
+      "progress_text": "Čaká sa, kým zadáte kód a potvrdíte v aplikácii Yandex...",
+      "title": "Prihlásenie do Yandexu"
+    },
+    "fetching_otp": {
+      "progress_text": "Načítava sa jednorazový kód prepojenia..."
+    },
+    "registering": {
+      "progress_text": "Registruje sa cloudový relay pre túto inštanciu..."
+    },
+    "skill_id": {
+      "description": "Vložte ID skillu Yandex Dialogs, ktorý ste vytvorili.",
+      "title": "Zadajte ID svojho skillu"
+    },
+    "skill_method": {
+      "description": "Vytvoriť skill Yandex Dialogs automaticky alebo použiť ID skillu, ktorý ste už vytvorili.",
+      "title": "Ako sa má skill nastaviť?"
+    },
+    "skill_token": {
+      "description": "Vložte token OAuth svojho skillu Yandex Dialogs. Získate ho cez odkaz vedľa poľa.",
+      "title": "Zadajte token OAuth skillu"
+    },
+    "user": {
+      "description": "Vyberte režim pripojenia a účet Yandex, ktorý sa má použiť. Cloud je najjednoduchší; Cloud Plus a Priame nastavujú súkromný skill.",
+      "title": "Vyberte spôsob pripojenia"
+    }
+  }
+}

@@ -178,7 +178,7 @@ class DirectConnectionHandler:
         for cb in self._unregister_callbacks:
             try:
                 cb()
-            except Exception:
+            except Exception:  # noqa: BLE001 - best-effort route cleanup during unload
                 self._logger.debug("Error unregistering route", exc_info=True)
         count = len(self._unregister_callbacks)
         self._unregister_callbacks.clear()
@@ -245,7 +245,7 @@ class DirectConnectionHandler:
 
         try:
             body = await request.json()
-        except Exception as err:
+        except Exception as err:  # noqa: BLE001 - any unreadable body is a bad request
             self._logger.debug("Invalid /user/devices/query request body: %s", err)
             return web.json_response(build_response(request_id, {}), status=400)
 
@@ -277,7 +277,7 @@ class DirectConnectionHandler:
 
         try:
             body = await request.json()
-        except Exception as err:
+        except Exception as err:  # noqa: BLE001 - any unreadable body is a bad request
             self._logger.debug("Invalid /user/devices/action request body: %s", err)
             return web.json_response(build_response(request_id, {}), status=400)
 
@@ -370,7 +370,7 @@ class DirectConnectionHandler:
         """
         try:
             data = await request.post()
-        except Exception as err:
+        except Exception as err:  # noqa: BLE001 - any unreadable form is a bad request
             self._logger.debug("Invalid /auth/token request body: %s", err)
             return web.json_response({"error": "invalid_request"}, status=400)
 

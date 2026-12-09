@@ -1,0 +1,102 @@
+{
+  "config_entries": {
+    "connection_type": {
+      "description": "”cloud” – offentlig Yaha Cloud-färdighet (enkel konfiguration). ”cloud_plus” – privat färdighet via molnrelä (för konfigurationer med flera plattformar). ”direct” – Yandex anropar din MA-server direkt (kräver offentlig HTTPS-URL).",
+      "label": "Anslutningstyp",
+      "options": {
+        "cloud": "Moln (offentlig Yaha Cloud-färdighet)",
+        "cloud_plus": "Moln Plus (privat färdighet)",
+        "direct": "Direkt (ingen reläserver, kräver offentlig URL)"
+      }
+    },
+    "exposed_players": {
+      "description": "Välj vilka MA-spelare som ska exponeras för Yandex Smart Home. Lämna tomt för att exponera alla spelare.",
+      "label": "Exponerade spelare"
+    },
+    "exposed_playlists": {
+      "description": "Välj högst 10 spellistor från MA-biblioteket. De fyller input_source-lägena efter varje spelares inbyggda källor. Alice aktiverar lägen enbart efter ordningsnummer (”växla källa till fem”), så kom ihåg ordningen du valde. Om listan är tom, spara formuläret och öppna det igen när musikleverantörerna har läst in sina bibliotek.",
+      "label": "Exponerade spellistor (högst 10)"
+    },
+    "external_base_url": {
+      "description": "Offentlig HTTPS-URL för den här MA-instansen (till exempel https://ma.example.com), som används för Yandex-återanrop och webhooks. Ange detta om du når MA via Home Assistant Ingress och inte vill ändra MA:s globala bas-URL. Lämna tomt för att använda MA:s bas-URL.",
+      "label": "Extern bas-URL (HTTPS)"
+    },
+    "instance_name": {
+      "description": "Visningsnamn för den här MA-instansen i Yandex Smart Home. Alice använder namnet för röstkommandon som ”Алиса, поставь паузу на [имя]”.",
+      "label": "Instansnamn"
+    },
+    "label_otp_confirm": {
+      "label": "Ange engångskoden i Yandex-appen: {0}"
+    },
+    "skill_id": {
+      "description": "UUID från utvecklarkonsolens URL (https://dialogs.yandex.ru/developer/skills/<this>) för en färdighet som du själv har skapat.",
+      "label": "Färdighets-ID"
+    },
+    "skill_method": {
+      "description": "Skapa den privata Yandex Dialogs-färdigheten automatiskt eller klistra in ID:t för en färdighet som du har skapat själv.",
+      "label": "Metod för att skapa färdighet",
+      "options": {
+        "auto": "Skapa färdigheten åt mig (rekommenderas)",
+        "manual": "Jag har redan en färdighet – låt mig klistra in dess ID"
+      }
+    },
+    "skill_token": {
+      "description": "Klicka på länksymbolen bredvid det här fältet för att öppna Yandex OAuth-sidan. Godkänn åtkomst för ”Yandex.Dialogs”, kopiera sedan värdet access_token från den resulterande URL-fragmentdelen (efter #access_token=) och klistra in det här. Tokenen används för att skicka tillståndsåteranrop till Yandex när MA-spelare byter tillstånd.",
+      "label": "Färdighetens OAuth-token"
+    },
+    "ym_instance": {
+      "description": "Låna Yandex-kontot från en konfigurerad Yandex Music-leverantör för att skapa färdigheten automatiskt (enkel inloggning, ingen extra inloggning) eller använd den här leverantörens egen inloggning. När kontot lånas sparar eller byter den här leverantören inte ut något.",
+      "label": "Yandex-kontots källa"
+    }
+  },
+  "errors": {
+    "direct_requires_https": "Direktläge kräver att Music Assistant går att nå via HTTPS. Ange en extern HTTPS-URL och försök igen.",
+    "no_borrowed_token": "Det länkade Yandex Music-kontot saknar sessionstoken. Autentisera Yandex Music-leverantören (med ”Kom ihåg session” aktiverat) och försök igen.",
+    "skill_token_required": "Ange färdighetens OAuth-token för att fortsätta."
+  },
+  "manifest": {
+    "description": "Exponera Music Assistant-spelare för Yandex Alice via Yandex Smart Home API."
+  },
+  "setup_flow": {
+    "abort": {
+      "device_login_denied": "Inloggningen nekades i Yandex-appen."
+    },
+    "cloud_confirm": {
+      "description": "Ange engångskoden som Music Assistant visar i Yandex-appen och fortsätt när kontot är länkat.",
+      "title": "Bekräfta i Yandex-appen"
+    },
+    "cloud_otp": {
+      "progress_text": "Ange engångskoden i Yandex-appen för att länka kontot."
+    },
+    "creating_skill": {
+      "progress_text": "Skapar Yandex Dialogs-färdigheten …"
+    },
+    "device_login": {
+      "description": "Öppna verifierings-URL:en och ange den kod som visas för att logga in på Yandex.",
+      "progress_text": "Väntar på att du ska ange koden och bekräfta i Yandex-appen…",
+      "title": "Logga in på Yandex"
+    },
+    "fetching_otp": {
+      "progress_text": "Hämtar engångskoden för länkning…"
+    },
+    "registering": {
+      "progress_text": "Registrerar en moln relä för denna instans..."
+    },
+    "skill_id": {
+      "description": "Klistra in ID:t för den Yandex Dialogs-färdighet som du skapade.",
+      "title": "Ange ditt färdighets-ID"
+    },
+    "skill_method": {
+      "description": "Skapa Yandex Dialogs-färdigheten automatiskt eller använd ID:t för en färdighet som du redan har skapat.",
+      "title": "Hur ska färdigheten skapas?"
+    },
+    "skill_token": {
+      "description": "Klistra in OAuth-token för din Yandex Dialogs-färdighet. Använd länken bredvid fältet för att hämta den.",
+      "title": "Ange färdighetens OAuth-token"
+    },
+    "user": {
+      "description": "Välj anslutningsläge och det Yandex-konto som ska användas. Moln är enklast; Cloud Plus och Direktläge skapar en privat färdighet.",
+      "title": "Välj anslutningsmetod"
+    }
+  }
+}

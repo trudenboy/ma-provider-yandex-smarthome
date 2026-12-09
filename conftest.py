@@ -152,9 +152,10 @@ _ensure_module("music_assistant_models.player", {"Player": MagicMock})
 
 # music_assistant_models.event
 class _MassEvent:
-    def __init__(self, event=None, data=None):
+    def __init__(self, event=None, data=None, object_id=None):
         self.event = event
         self.data = data
+        self.object_id = object_id
 
 
 _ensure_module("music_assistant_models.event", {"MassEvent": _MassEvent})
@@ -263,6 +264,41 @@ _ensure_module(
         "SetupFlowError": _SetupFlowError,
         "StepExpiredError": _StepExpiredError,
     },
+)
+
+
+class _PlayerAvailabilityTracker:
+    """Minimal stub of music_assistant.helpers.player.PlayerAvailabilityTracker."""
+
+    def __init__(self, mass):
+        self._mass = mass
+        self._available = {
+            player.player_id for player in mass.players.iter_players(return_unavailable=False)
+        }
+
+    def became_available(self, event):
+        player_id = getattr(event, "object_id", None)
+        if player_id is None:
+            return False
+        player = (
+            self._mass.players.get_player(player_id)
+            if event.event != _EventType.PLAYER_REMOVED
+            else None
+        )
+        available = player is not None and bool(getattr(player, "available", False))
+        if not available:
+            self._available.discard(player_id)
+            return False
+        if player_id in self._available:
+            return False
+        self._available.add(player_id)
+        return True
+
+
+_ensure_module("music_assistant.helpers")
+_ensure_module(
+    "music_assistant.helpers.player",
+    {"PlayerAvailabilityTracker": _PlayerAvailabilityTracker},
 )
 
 # ---------------------------------------------------------------------------
