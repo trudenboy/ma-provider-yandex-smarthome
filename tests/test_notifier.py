@@ -6,7 +6,7 @@ import asyncio
 import logging
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any, cast
-from unittest.mock import AsyncMock, MagicMock
+from unittest.mock import AsyncMock, MagicMock, patch
 
 import aiohttp
 import pytest
@@ -214,17 +214,16 @@ class TestStateNotifierEvents:
         player = MockPlayer(player_id="p1", available=False)
         mass.players.get_player = MagicMock(return_value=player)
         notifier = _make_notifier(mass=mass)
-        schedule_discovery = MagicMock()
-        notifier._schedule_discovery = schedule_discovery  # type: ignore[method-assign]
         event = _event(event=EventType.PLAYER_UPDATED, data=player, object_id="p1")
 
-        notifier._on_player_event(event)
-        schedule_discovery.assert_not_called()
+        with patch.object(notifier, "_schedule_discovery") as schedule_discovery:
+            notifier._on_player_event(event)
+            schedule_discovery.assert_not_called()
 
-        player.available = True
-        notifier._on_player_event(event)
-        notifier._on_player_event(event)
-        schedule_discovery.assert_called_once()
+            player.available = True
+            notifier._on_player_event(event)
+            notifier._on_player_event(event)
+            schedule_discovery.assert_called_once()
 
     @pytest.mark.asyncio
     async def test_discovery_is_debounced(self) -> None:
