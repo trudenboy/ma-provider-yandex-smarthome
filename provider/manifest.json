@@ -1,3 +1,4 @@
+<<<<<<< provider
 {
   "type": "plugin",
   "domain": "yandex_smarthome",
@@ -17,3 +18,26 @@
   "multi_instance": false,
   "builtin": false
 }
+||||||| upstream-base
+{
+  "type": "plugin",
+  "domain": "yandex_smarthome",
+  "name": "Yandex Smart Home",
+  "description": "Expose Music Assistant players to Yandex Alice via Yandex Smart Home API.",
+  "codeowners": ["@trudenboy"],
+  "provides": ["assistant"],
+  "credits": [
+    "[dext0r/yandex_smart_home](https://github.com/dext0r/yandex_smart_home)"
+  ],
+  "requirements": [
+    "ya-passport-auth[ma]==2.2.0",
+    "ya-dialogs-api==2.4.0"
+  ],
+  "documentation": "https://github.com/trudenboy/ma-provider-yandex-smarthome",
+  "stage": "alpha",
+  "multi_instance": false,
+  "builtin": false
+}
+=======
+<deleted by upstream>
+>>>>>>> upstream-head
