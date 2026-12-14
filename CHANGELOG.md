@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Documentation now covers installation and updates through the Music Assistant community catalog, including automatic migration of existing built-in installations, the current guided setup flow, and Cloud Plus setup.
+- Setup wizard and documentation now explain coexistence with an existing Yaha Cloud / Home Assistant setup: Cloud warns about the one-link limit and both Cloud Plus/Direct and the Home Assistant bridge are described.
 
 ### Fixed
 

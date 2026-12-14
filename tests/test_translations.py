@@ -33,3 +33,17 @@ def test_setup_flow_translation_keys_are_complete() -> None:
         "no_borrowed_token",
     }
     assert "shown by Music Assistant" in strings["setup_flow"]["cloud_confirm"]["description"]
+
+
+def test_connection_guidance_explains_existing_yaha_cloud_coexistence() -> None:
+    """Connection mode descriptions explain coexistence with an existing Yaha Cloud / HA setup."""
+    base = Path(setup_flow.__file__).parent
+    strings = json.loads((base / "strings.json").read_text(encoding="utf-8"))
+    ru = json.loads((base / "translations" / "ru_RU.json").read_text(encoding="utf-8"))
+
+    for data in (strings, ru):
+        description = data["config_entries"]["connection_type"]["description"]
+        user_description = data["setup_flow"]["user"]["description"]
+        for needle in ("Yaha Cloud", "Cloud Plus", "Home Assistant"):
+            assert needle in description
+            assert needle in user_description

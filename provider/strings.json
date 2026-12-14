@@ -6,7 +6,7 @@
     },
     "connection_type": {
       "label": "Connection Type",
-      "description": "\"cloud\" — public Yaha Cloud skill (simple setup). \"cloud_plus\" — private skill via cloud relay (for multi-platform setups). \"direct\" — Yandex calls your MA server directly (requires public HTTPS URL).",
+      "description": "\"cloud\" — public Yaha Cloud skill (simple setup; only one linked instance per Yandex account — if Yaha Cloud is already linked, e.g. in Home Assistant, choose Cloud Plus or Direct). \"cloud_plus\" — private skill via cloud relay; its devices appear in the same Yandex home alongside an existing Yaha Cloud skill. \"direct\" — Yandex calls your MA server directly (requires public HTTPS URL).",
       "options": {
         "cloud": "Cloud (public Yaha Cloud skill)",
         "cloud_plus": "Cloud Plus (private skill)",
@@ -52,7 +52,7 @@
   "setup_flow": {
     "user": {
       "title": "Choose how to connect",
-      "description": "Select a connection mode and the Yandex account to use. Cloud is the simplest; Cloud Plus and Direct set up a private skill."
+      "description": "Select a connection mode and the Yandex account to use. Cloud is the simplest, but the public Yaha Cloud skill allows only one linked instance per Yandex account: if it is already linked (for example in Home Assistant), choose Cloud Plus or Direct — their devices appear in the same Yandex home alongside the existing ones."
     },
     "registering": {
       "progress_text": "Registering a cloud relay for this instance..."
