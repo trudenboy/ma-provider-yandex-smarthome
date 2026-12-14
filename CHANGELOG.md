@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation now covers installation and updates through the Music Assistant community catalog, including automatic migration of existing built-in installations, the current guided setup flow, and Cloud Plus setup.
+
 ## [2.2.13] - 2026-12-09
 
 ### Added
