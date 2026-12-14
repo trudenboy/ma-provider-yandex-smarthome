@@ -76,3 +76,6 @@ docs/IMPLEMENTATION_PLAN.md
 
 # Isolated development worktrees
 .worktrees/
+
+# Local shared dev workspace checkout
+/ma-server/

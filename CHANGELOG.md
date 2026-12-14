@@ -8,6 +8,10 @@ All notable changes to this project will be documented in this file.
 
 - Documentation now covers installation and updates through the Music Assistant community catalog, including automatic migration of existing built-in installations, the current guided setup flow, and Cloud Plus setup.
 
+### Fixed
+
+- Removed a stray `ma-server` submodule link that broke GitHub Actions checkouts and the community catalog provider check.
+
 ## [2.2.13] - 2026-12-09
 
 ### Added
