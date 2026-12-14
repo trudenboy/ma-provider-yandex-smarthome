@@ -5,6 +5,11 @@ Cloud Plus — режим подключения через облачный р�
 Yaha Cloud уже привязан к вашему аккаунту (например, через Home Assistant) или
 если вы хотите отдельный приватный навык для Music Assistant.
 
+Как вариант для пользователей Home Assistant можно вместо отдельного навыка
+передать плееры MA в существующий навык Yaha Cloud через интеграцию
+`yandex_smart_home` — см. раздел
+[«Совместимость с Home Assistant / существующим YaHa»](https://trudenboy.github.io/ma-provider-yandex-smarthome/configuration/).
+
 ## Установка провайдера
 
 Провайдер устанавливается из
