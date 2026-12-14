@@ -68,18 +68,22 @@ Alice voice command
 
 ## Installation
 
-> This provider is under active development.
+The provider is distributed through the
+[Music Assistant Community Catalog](https://github.com/music-assistant/community-catalog)
+and is available in Music Assistant 2.11+ (including the beta and nightly channels).
 
-### As a custom provider
-
-1. Copy the `provider/` folder to your MA custom providers directory
-2. Restart Music Assistant
-3. Go to **Settings → Providers → Add → Yandex Smart Home**
+1. Sign in to Music Assistant as an administrator and open **Settings → Marketplace**.
+2. Enable the community catalog: click **Enable** on the card at the bottom of the **Discover** tab, or **Enable the community catalog** in the ⋮ menu, and confirm the warning.
+3. Open the **Plugins** tab, find **Yandex Smart Home** (marked **Community**) and click **Add**. You can also use **Settings → Plugins → Add a plugin**. Confirm the installation notice.
 4. Follow the guided setup wizard and choose a connection mode:
    - **Cloud** — public Yaha Cloud skill; simplest setup
    - **Cloud Plus** — private skill through the relay; use this when the public skill is already linked to another installation
    - **Direct** — Yandex calls your MA server over a public HTTPS URL; no relay
 5. Complete the steps shown by Music Assistant. Registration, Yandex sign-in, skill provisioning and account linking are presented in the required order.
+
+> **Upgrading from a built-in installation:** if Yandex Smart Home was previously set up in Music Assistant, updating to a version that offers it in the community catalog installs the provider from the catalog automatically and keeps its settings — even when the community catalog is switched off.
+
+Full setup instructions and troubleshooting: <https://trudenboy.github.io/ma-provider-yandex-smarthome/>.
 
 ### Development
 
@@ -91,9 +95,9 @@ cd ma-provider-yandex-smarthome
 # Dev environment with Docker (recommended)
 docker compose -f docker-compose.dev.yml up
 
-# Or manual setup
-pip install -e ".[test]"
-pytest
+# Or local virtualenv (Python 3.14+, uv)
+./scripts/setup.sh
+uv run pytest
 ```
 
 ## Configuration
