@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
+- Yandex sign-in and token refresh now accept regional Yandex domains such as `yandex.uz`, `yandex.kz` and `yandex.by` (updated `ya-passport-auth` to 2.3.0).
 - Removed a stray `ma-server` submodule link that broke GitHub Actions checkouts and the community catalog provider check.
 
 ## [2.2.13] - 2026-12-09
