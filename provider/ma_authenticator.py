@@ -54,11 +54,9 @@ def make_authenticator(
     async def _cm() -> AsyncIterator[aiohttp.ClientSession]:
         # Imports kept inline so the module can be imported without MA in test envs.
         from ya_passport_auth import ClientConfig, PassportClient  # noqa: PLC0415
-        from ya_passport_auth.config import DEFAULT_ALLOWED_HOSTS  # noqa: PLC0415
         from ya_passport_auth.credentials import SecretStr as PpSecretStr  # noqa: PLC0415
 
-        allowed = DEFAULT_ALLOWED_HOSTS | frozenset({"dialogs.yandex.ru"})
-        config = ClientConfig(allowed_hosts=allowed)
+        config = ClientConfig(extra_allowed_hosts=frozenset({"dialogs.yandex.ru"}))
 
         async with PassportClient.create(config=config) as client:
             # Cache fast-path: try the cached x_token. If it is still valid
